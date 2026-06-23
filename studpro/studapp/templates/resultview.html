@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESULT VIEW</title>
+</head>
+<body>
+    <table>
+        <tr>
+            <th>studentname</th>
+            <th>rollno</th>
+            <th>webtechnology</th>
+            <th>datastructure</th>
+            <th>datascience</th>
+            <th>cloudcomputing</th>
+            <th>mobilecomputing</th>
+            <th>total</th>
+        </tr>
+        {% for i in a %}
+        <tr>
+            <td>{{ i.studentname }}</td>
+            <td>{{ i.roll }}</td>
+            <td>{{ i.webtechnology }}</td>
+            <td>{{ i.datastructure }}</td>
+            <td>{{ i.datascience }}</td>
+            <td>{{ i.cloudcomputing }}</td>
+            <td>{{i.mobilecomputing}}</td>
+            <td>{{i.total}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

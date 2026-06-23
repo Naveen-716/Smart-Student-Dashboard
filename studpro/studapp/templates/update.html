@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Update Data</title>
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #e0f7fa, #d1c4e9);
+    }
+
+    .card {
+        background: #fff;
+        padding: 40px 35px;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        width: 420px;
+        max-height: 90vh;
+        overflow-y: auto;
+        animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .card h1 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 26px;
+        color: #2c3e50;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .form-group {
+        display: flex;
+        align-items: center;
+        background: #f9f9f9;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        padding: 10px 12px;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-group i {
+        color: #6c757d;
+        margin-right: 10px;
+        font-size: 16px;
+    }
+
+    .form-group input {
+        border: none;
+        outline: none;
+        background: none;
+        flex: 1;
+        font-size: 15px;
+        padding: 6px;
+    }
+
+    .form-group:focus-within {
+        border-color: #6c63ff;
+        box-shadow: 0 0 8px rgba(108, 99, 255, 0.3);
+    }
+
+    input[type="submit"] {
+        background: #6c63ff;
+        color: #fff;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+        background: #574b90;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+<body>
+    <div class="card">
+        <h1>Update Student Data</h1>
+        <form action="/updata" method="post">
+            {% csrf_token %} 
+            
+            <div class="form-group"><i class="fas fa-user-graduate"></i>
+                <input type="text" name="studentname" value="{{a.studentname}}" placeholder="Enter student name">
+            </div>
+
+            <div class="form-group"><i class="fas fa-building"></i>
+                <input type="text" name="department" value="{{a.department}}" placeholder="Enter department">
+            </div>
+
+            <div class="form-group"><i class="fas fa-id-card"></i>
+                <input type="text" name="rollno" value="{{a.rollno}}" placeholder="Enter roll no">
+            </div>
+
+            <div class="form-group"><i class="fas fa-calendar-alt"></i>
+                <input type="text" name="doj" value="{{a.doj}}" placeholder="Enter date of joining">
+            </div>
+
+            <div class="form-group"><i class="fas fa-trophy"></i>
+                <input type="text" name="sportsachievement" value="{{a.sportsachievement}}" placeholder="Enter sports achievement">
+            </div>
+
+            <div class="form-group"><i class="fas fa-award"></i>
+                <input type="text" name="academicachievement" value="{{a.academicachievement}}" placeholder="Enter academic achievement">
+            </div>
+
+             <div class="form-group"><i class="fas fa-calendar-check"></i>
+                <input type="text" name="presentdays" value="{{a.presentdays}}" placeholder="Enter present days">
+            </div>
+
+            <input type="submit" value="UPDATE">
+        </form>
+    </div>
+</body>
+</html>

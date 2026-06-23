@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Data</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f0f4f8, #d9e4ec);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Navbar */
+  .navbar {
+    width: 100%;
+    background: #2c3e50;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .navbar-left a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+  }
+
+  .navbar-center {
+    margin-left: auto; /* push right */
+    margin-right: 120px; /* space before logout */
+    font-size: 16px;
+  }
+
+  .navbar-right a {
+    background: #d9d9d9; /* light grey */
+    color: #2c2c2c;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: all 0.3s ease;
+  }
+
+  .navbar-right a:hover {
+    background: #c0c0c0; /* hover darker grey */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  /* Card */
+  .card {
+    background: #fff;
+    padding: 35px 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    width: 500px;
+    margin-top: 120px; /* Push below navbar */
+    animation: fadeIn 0.8s ease-in-out;
+  }
+
+  .card h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 24px;
+    color: #2c3e50;
+  }
+
+  .data-item {
+    margin: 15px 0;
+    padding: 12px;
+    background: #f9fafb;
+    border-radius: 10px;
+    border: 1px solid #e0e0e0;
+  }
+
+  .data-item h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+    color: #34495e;
+  }
+
+  .data-item p {
+    margin: 0;
+    font-size: 15px;
+    color: #555;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="navbar-left">
+      <a href="/main">Administrator Panel</a>
+    </div>
+    <div class="navbar-center">
+      Welcome, <strong>{{ request.user.username }}</strong>
+    </div>
+    <div class="navbar-right">
+      <a href="/userout">Logout</a>
+    </div>
+    <div class="navbar-right">
+      <a href="/ind">RESULT</a>
+    </div>
+  </div>
+
+  <!-- Student Data Card -->
+  <div class="card">
+    <h2>Student Data</h2>
+
+    <div class="data-item">
+      <h3>Name:</h3>
+      <p>{{ a.studentname }}</p>
+    </div>
+
+    <div class="data-item">
+      <h3>Department:</h3>
+      <p>{{ a.department }}</p>
+    </div>
+
+    <div class="data-item">
+      <h3>Roll No:</h3>
+      <p>{{ a.rollno }}</p>
+    </div>
+
+    <div class="data-item">
+      <h3>Date of Joining:</h3>
+      <p>{{ a.doj }}</p>
+    </div>
+
+    <div class="data-item">
+      <h3>Sports Achievement:</h3>
+      <p>{{ a.sportsachievement }}</p>
+    </div>
+
+    <div class="data-item">
+      <h3>Academic Achievement:</h3>
+      <p>{{ a.academicachievement }}</p>
+    </div>
+
+    <div class="data-item">
+      <h3>Attendance Percentage:</h3>
+      <p>{{b}}</p>
+    </div>
+</body>
+</html>

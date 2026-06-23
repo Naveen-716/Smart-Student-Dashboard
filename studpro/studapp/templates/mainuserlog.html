@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Login</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #f0f4f8, #d9e4ec);
+      padding: 20px;
+    }
+
+    .container {
+      display: flex;
+      width: 950px;
+      max-width: 100%;
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+      animation: fadeIn 1s ease;
+    }
+
+    /* Left Panel with Student Image */
+    .left-panel {
+      flex: 1;
+      background: #f8f9fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .left-panel img {
+      max-width: 90%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .right-panel {
+      flex: 1;
+      padding: 60px 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: slideIn 0.8s ease forwards;
+    }
+
+    .right-panel h1 {
+      font-size: 28px;
+      margin-bottom: 35px;
+      text-align: center;
+      color: #2c3e50;
+      letter-spacing: 1px;
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 15px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus {
+      border-color: #6c757d;
+      box-shadow: 0 0 8px rgba(108,117,125,0.4);
+      outline: none;
+      transform: scale(1.02);
+    }
+
+    .form-group label {
+      position: absolute;
+      top: 50%; left: 15px;
+      transform: translateY(-50%);
+      font-size: 14px; color: #888;
+      background: #fff;
+      padding: 0 4px;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus + label,
+    .form-group input:not(:placeholder-shown) + label {
+      top: -10px; font-size: 12px; color: #6c757d;
+    }
+
+    .btn-submit {
+      background: #6c757d;
+      color: #fff;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .btn-submit:hover {
+      background: #5a6268;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    .right-panel h3 {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 400;
+      color: #721c24;
+    }
+
+    @media (max-width: 900px) {
+      .container { flex-direction: column; }
+      .left-panel { height: 200px; }
+      .right-panel { padding: 40px 30px; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(60px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <!-- Student Image -->
+      <img src="https://static.vecteezy.com/system/resources/previews/022/034/191/original/character-high-school-student-in-school-uniform-png.png" alt="Student">
+    </div>
+    <div class="right-panel">
+      <h1>Student Login</h1>
+      <form action="/mainuser" method="post">
+        {% csrf_token %}
+        <div class="form-group">
+          <input type="text" id="username" name="username" placeholder=" " required />
+          <label for="username">Username</label>
+        </div>
+        <div class="form-group">
+          <input type="password" id="password" name="password" placeholder=" " required />
+          <label for="password">Password</label>
+        </div>
+        <button type="submit" class="btn-submit">LOGIN</button>
+      </form>
+       <h3>{{ msg }}</h3>
+    </div>
+  </div>
+</body>
+</html>
